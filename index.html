@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="hu">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#100d18">
-<title>MONSTER ARENA — Prototype</title>
+<title>MONSTER ARENA — Global Edition</title>
 <style>
 :root{--bg:#100d18;--panel:#1b1725;--muted:#a9a0b7;--red:#f05a62;--blue:#5c9dff;--gold:#e8c477}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 20%,#30213c 0,#100d18 58%);color:#f7f1ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
@@ -45,71 +45,71 @@
 </head>
 <body>
 <div class="app">
- <div class="top"><div><div class="logo">⚔ MONSTER ARENA</div><div class="sub">RISE OF THE BEASTS · MOBILE PROTOTYPE</div></div><div class="pill" id="round">1. KÖR</div></div>
+ <div class="top"><div><div class="logo">⚔ MONSTER ARENA</div><div class="sub">RISE OF THE BEASTS · GLOBAL EDITION</div></div><div class="pill" id="round">1. KÖR</div></div>
  <div class="scoreboard">
-  <div class="team"><b class="red">VÖRÖS LÉGIÓ</b><small id="redscore">0 erőpont</small></div><div class="vs">VS</div>
-  <div class="team"><b class="blue">KÉK LÉGIÓ</b><small id="bluescore">0 erőpont</small></div>
+  <div class="team"><b class="red">RED LEGION</b><small id="redscore">0 POWER</small></div><div class="vs">VS</div>
+  <div class="team"><b class="blue">BLUE LEGION</b><small id="bluescore">0 POWER</small></div>
  </div>
  <div class="arena">
   <div class="moon"></div><div class="ruin r1"></div><div class="ruin r2"></div><div class="ground"></div><div class="crack"></div>
-  <div class="status" id="status">A csata hamarosan elkezdődik…</div>
-  <div class="monster left" id="redmonster"><div class="beast" id="redbeast">👹</div><div class="nameplate" id="redname">INFERNO</div><div class="level" id="redlevel">1. szint · 100 HP</div><div class="hp"><span id="redhp"></span></div></div>
-  <div class="monster right" id="bluemonster"><div class="beast" id="bluebeast">🐲</div><div class="nameplate" id="bluename">FROST</div><div class="level" id="bluelevel">1. szint · 100 HP</div><div class="hp"><span id="bluehp"></span></div></div>
+  <div class="status" id="status">THE BATTLE IS LIVE</div>
+  <div class="monster left" id="redmonster"><div class="beast" id="redbeast">👹</div><div class="nameplate" id="redname">INFERNO</div><div class="level" id="redlevel">LEVEL 1 · 100 HP</div><div class="hp"><span id="redhp"></span></div></div>
+  <div class="monster right" id="bluemonster"><div class="beast" id="bluebeast">🐲</div><div class="nameplate" id="bluename">FROST</div><div class="level" id="bluelevel">LEVEL 1 · 100 HP</div><div class="hp"><span id="bluehp"></span></div></div>
   <div class="fx l" id="fxl">🔥</div><div class="fx r" id="fxr">❄️</div>
  </div>
  <div class="battlebar">
-  <div class="meter"><strong class="red" id="redhptext">100</strong><small>VÖRÖS HP</small></div>
-  <div class="meter"><strong id="timer">00:45</strong><small>HÁTRALÉVŐ IDŐ</small></div>
-  <div class="meter"><strong class="blue" id="bluehptext">100</strong><small>KÉK HP</small></div>
+  <div class="meter"><strong class="red" id="redhptext">100</strong><small>RED HP</small></div>
+  <div class="meter"><strong id="timer">00:45</strong><small>TIME LEFT</small></div>
+  <div class="meter"><strong class="blue" id="bluehptext">100</strong><small>BLUE HP</small></div>
  </div>
  <div class="panel">
-  <div class="panelhead"><b>🎁 AJÁNDÉKOK SZIMULÁLÁSA</b><small>Válassz oldalt, majd ajándékot</small></div>
-  <div class="join"><button class="jr" onclick="choose('red')">🔴 VÖRÖS CSAPAT</button><button class="jb" onclick="choose('blue')">🔵 KÉK CSAPAT</button></div>
+  <div class="panelhead"><b>🎁 GIFT TEST PANEL</b><small>Choose a team, then send a test gift</small></div>
+  <div class="join"><button class="jr" onclick="choose('red')">🔴 JOIN RED</button><button class="jb" onclick="choose('blue')">🔵 JOIN BLUE</button></div>
   <div class="gifts" style="margin-top:8px">
-   <button class="gift" onclick="gift('rose')"><span>🌹</span>Rózsa<small>+10 XP</small></button>
-   <button class="gift" onclick="gift('fire')"><span>🔥</span>Tűzvarázs<small>+20 XP · sebzés</small></button>
-   <button class="gift" onclick="gift('evo')"><span>💎</span>Evolúció<small>+50 XP · szintlépés</small></button>
-   <button class="gift" onclick="gift('legend')"><span>👑</span>Legendás<small>+100 XP · ulti</small></button>
+   <button class="gift" onclick="gift('rose')"><span>🌹</span>ROSE<small>+10 XP</small></button>
+   <button class="gift" onclick="gift('fire')"><span>🔥</span>FIRE STRIKE<small>+20 XP · DAMAGE</small></button>
+   <button class="gift" onclick="gift('evo')"><span>💎</span>EVOLUTION<small>+50 XP · LEVEL UP</small></button>
+   <button class="gift" onclick="gift('legend')"><span>👑</span>LEGENDARY<small>+100 XP · ULTIMATE</small></button>
   </div>
  </div>
  <div class="lower">
-  <div class="panel"><div class="panelhead"><b>🏆 TÁMOGATÓK</b></div><div class="ranking" id="ranking"><div><span>Még nincs játékos</span><span>—</span></div></div></div>
-  <div class="panel"><div class="panelhead"><b>📜 ESEMÉNYEK</b></div><div class="feed" id="feed">Aréna betöltve. Válassz csapatot, majd küldj tesztajándékot.</div></div>
+  <div class="panel"><div class="panelhead"><b>🏆 TOP SUPPORTERS</b></div><div class="ranking" id="ranking"><div><span>No players yet</span><span>—</span></div></div></div>
+  <div class="panel"><div class="panelhead"><b>📜 BATTLE FEED</b></div><div class="feed" id="feed">Aréna betöltve. Válassz team, majd küldj tesztgift.</div></div>
  </div>
- <div class="controls"><button onclick="togglePause()" id="pause">⏸ Szünet</button><button onclick="resetGame()">↻ Új csata</button></div>
- <div class="note">TESZTVERZIÓ · Az ajándékgombok csak helyben szimulálnak eseményeket. TikTok LIVE-kapcsolat még nincs bekötve.</div>
+ <div class="controls"><button onclick="togglePause()" id="pause">⏸ PAUSE</button><button onclick="resetGame()">↻ NEW BATTLE</button></div>
+ <div class="note">PROTOTYPE · Gift buttons simulate events locally. TikTok LIVE gifts are not connected yet.</div>
 </div>
 <script>
 const state={team:'red',round:1,red:{hp:100,max:100,xp:0,level:1,score:0,players:{}},blue:{hp:100,max:100,xp:0,level:1,score:0,players:{}},seconds:45,paused:false,ended:false,logs:[]};
 const names={red:'INFERNO',blue:'FROST'};
-const gifts={rose:{xp:10,damage:0,label:'Rózsa',icon:'🌹'},fire:{xp:20,damage:9,label:'Tűzvarázs',icon:'🔥'},evo:{xp:50,damage:18,label:'Evolúció',icon:'💎'},legend:{xp:100,damage:35,label:'Legendás támadás',icon:'👑'}};
-function choose(t){state.team=t;log('Kiválasztottad a '+(t==='red'?'VÖRÖS':'KÉK')+' csapatot.');}
+const gifts={rose:{xp:10,damage:0,label:'ROSE',icon:'🌹'},fire:{xp:20,damage:9,label:'FIRE STRIKE',icon:'🔥'},evo:{xp:50,damage:18,label:'EVOLUTION',icon:'💎'},legend:{xp:100,damage:35,label:'LEGENDARY ATTACK',icon:'👑'}};
+function choose(t){state.team=t;log('You joined the '+(t==='red'?'RED':'BLUE')+' LEGION.');}
 function gift(type){
  if(state.ended) resetGame();
- const t=state.team,team=state[t],g=gifts[type],user='Játékos'+(Object.keys(team.players).length+1);
+ const t=state.team,team=state[t],g=gifts[type],user='Player'+(Object.keys(team.players).length+1);
  if(!team.players[user])team.players[user]={xp:0,level:1,score:0};
  let p=team.players[user];p.xp+=g.xp;p.score+=g.xp;team.score+=g.xp;team.xp+=g.xp;
  const old=p.level;p.level=Math.min(10,1+Math.floor(p.xp/50));
- if(p.level>old)log('✨ '+user+' szörnye fejlődött: '+p.level+'. szint!');
- if(g.damage){const enemy=state[t==='red'?'blue':'red'];enemy.hp=Math.max(0,enemy.hp-g.damage);flash(t,g.icon);log(g.icon+' '+user+' aktiválta: '+g.label+' ('+g.damage+' sebzés)!');}
- else log(g.icon+' '+user+' '+g.label+' ajándékot küldött.');
+ if(p.level>old)log('✨ '+user+' evolved to level '+p.level+'. szint!');
+ if(g.damage){const enemy=state[t==='red'?'blue':'red'];enemy.hp=Math.max(0,enemy.hp-g.damage);flash(t,g.icon);log(g.icon+' '+user+' used '+g.label+' ('+g.damage+' DAMAGE)!');}
+ else log(g.icon+' '+user+' '+g.label+' sent a gift.');
  team.hp=Math.min(team.max,team.hp+(type==='rose'?2:0));
  render();
 }
 function flash(t,icon){const el=document.getElementById(t==='red'?'fxl':'fxr');el.textContent=icon;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');const m=document.getElementById(t==='red'?'bluemonster':'redmonster');m.classList.remove('hit');void m.offsetWidth;m.classList.add('hit');}
 function log(s){state.logs.unshift(s);state.logs=state.logs.slice(0,12);document.getElementById('feed').innerHTML=state.logs.map(x=>'<div>• '+x+'</div>').join('');}
 function render(){
- for(const t of ['red','blue']){let x=state[t];document.getElementById(t+'hp').style.width=(x.hp/x.max*100)+'%';document.getElementById(t+'hptext').textContent=Math.ceil(x.hp);document.getElementById(t+'score').textContent=x.score+' erőpont';document.getElementById(t+'level').textContent=(Object.keys(x.players).length?Math.max(...Object.values(x.players).map(p=>p.level)):1)+'. szint · '+Math.ceil(x.hp)+' HP';}
+ for(const t of ['red','blue']){let x=state[t];document.getElementById(t+'hp').style.width=(x.hp/x.max*100)+'%';document.getElementById(t+'hptext').textContent=Math.ceil(x.hp);document.getElementById(t+'score').textContent=x.score+' POWER';document.getElementById(t+'level').textContent=(Object.keys(x.players).length?Math.max(...Object.values(x.players).map(p=>p.level)):1)+'. LEVEL · '+Math.ceil(x.hp)+' HP';}
  document.getElementById('redname').textContent=names.red;document.getElementById('bluename').textContent=names.blue;
- document.getElementById('round').textContent=state.round+'. KÖR';
+ document.getElementById('round').textContent=state.round+' ROUND';
  document.getElementById('timer').textContent='00:'+String(state.seconds).padStart(2,'0');
- document.getElementById('status').textContent=state.ended?(state.red.hp>state.blue.hp?'A VÖRÖS LÉGIÓ GYŐZÖTT!':state.blue.hp>state.red.hp?'A KÉK LÉGIÓ GYŐZÖTT!':'DÖNTETLEN!'):'A csata zajlik · Ajándékozz és erősíts!';
- document.getElementById('ranking').innerHTML=['red','blue'].flatMap(t=>Object.entries(state[t].players).map(([n,p])=>({n,p,t}))).sort((a,b)=>b.p.score-a.p.score).slice(0,5).map((o,i)=>'<div><span>'+(i+1)+'. '+o.n+' <small class="'+o.t+'">('+ (o.t==='red'?'Vörös':'Kék')+')</small></span><span>'+o.p.score+' XP</span></div>').join('')||'<div><span>Még nincs játékos</span><span>—</span></div>';
+ document.getElementById('status').textContent=state.ended?(state.red.hp>state.blue.hp?'RED LEGION WINS!':state.blue.hp>state.red.hp?'BLUE LEGION WINS!':'DRAW!'):'THE BATTLE IS LIVE · SUPPORT YOUR TEAM';
+ document.getElementById('ranking').innerHTML=['red','blue'].flatMap(t=>Object.entries(state[t].players).map(([n,p])=>({n,p,t}))).sort((a,b)=>b.p.score-a.p.score).slice(0,5).map((o,i)=>'<div><span>'+(i+1)+'. '+o.n+' <small class="'+o.t+'">('+ (o.t==='red'?'Red':'Blue')+')</small></span><span>'+o.p.score+' XP</span></div>').join('')||'<div><span>No players yet</span><span>—</span></div>';
 }
-function endRound(){state.ended=true;render();log('🏁 A '+(state.red.hp>state.blue.hp?'VÖRÖS':state.blue.hp>state.red.hp?'KÉK':'DÖNTETLEN')+' oldal nyerte a csatát!');}
+function endRound(){state.ended=true;render();log('🏁 A '+(state.red.hp>state.blue.hp?'RED':state.blue.hp>state.red.hp?'BLUE':'DRAW')+' WINS THE BATTLE!');}
 function tick(){if(state.paused||state.ended)return;state.seconds--;if(state.seconds%3===0){const t=Math.random()>.5?'red':'blue',enemy=state[t==='red'?'blue':'red'];enemy.hp=Math.max(0,enemy.hp-(4+state[t].level));flash(t,t==='red'?'🔥':'❄️');}if(state.red.hp<=0||state.blue.hp<=0||state.seconds<=0)endRound();render();}
-function togglePause(){state.paused=!state.paused;document.getElementById('pause').textContent=state.paused?'▶ Folytatás':'⏸ Szünet';}
-function resetGame(){state.round++;for(const t of ['red','blue']){state[t].hp=100;state[t].max=100;state[t].xp=0;state[t].score=0;state[t].players={};}state.seconds=45;state.ended=false;state.paused=false;document.getElementById('pause').textContent='⏸ Szünet';log('⚔ Új csata kezdődik!');render();}
+function togglePause(){state.paused=!state.paused;document.getElementById('pause').textContent=state.paused?'▶ RESUME':'⏸ PAUSE';}
+function resetGame(){state.round++;for(const t of ['red','blue']){state[t].hp=100;state[t].max=100;state[t].xp=0;state[t].score=0;state[t].players={};}state.seconds=45;state.ended=false;state.paused=false;document.getElementById('pause').textContent='⏸ PAUSE';log('⚔ A NEW BATTLE BEGINS!');render();}
 setInterval(tick,1000);render();
 </script>
 </body></html>
