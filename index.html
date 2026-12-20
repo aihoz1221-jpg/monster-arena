@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#100b17"><title>MONSTER ARENA — v1.2.2</title>
+<meta name="theme-color" content="#100b17"><title>MONSTER ARENA — v1.2.4</title>
 <style>
 :root{--bg:#100b17;--panel:#1b1424;--line:#493653;--muted:#b7a9c5;--red:#f15b67;--blue:#61a5ff;--gold:#e8c77d}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 12%,#382342 0,#100b17 58%);color:#f8f2ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
@@ -182,6 +182,48 @@ input,select{min-height:44px;border:1px solid #8b6948;background:#100b17;font-si
  .arena .beastname{font-size:11px!important}
 }
 
+
+/* v1.2.4 — hard override of legacy dark beast cards */
+.arena div.beast,
+.arena div.beast.left,
+.arena div.beast.right {
+  background: transparent !important;
+  border: 1px solid rgba(232,199,125,.42) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 12px !important;
+  padding: 2px 2px 7px !important;
+  width: 48% !important;
+  bottom: 22px !important;
+}
+.arena div.beast .creature {
+  display:block !important;
+  width: min(43vw, 190px) !important;
+  height: min(43vw, 190px) !important;
+  margin: 0 auto 2px !important;
+  background: transparent !important;
+}
+.arena div.beast .creature img {
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+  object-position:center bottom !important;
+  background:transparent !important;
+}
+.arena div.beast .beastname,
+.arena div.beast .owner,
+.arena div.beast .level,
+.arena div.beast .hp {
+  position:relative;
+  z-index:3;
+}
+.arena div.beast .hp { background:rgba(10,7,14,.78) !important; }
+@media(max-width:380px) {
+  .arena div.beast { width:48.5% !important; bottom:18px !important; }
+  .arena div.beast .creature { width: min(40vw,155px) !important; height:min(40vw,155px) !important; }
+}
+
 </style></head>
 <body><div class="app">
 <div class="top"><div><div class="logo">⚔ MONSTER ARENA</div><div class="tag">INDIVIDUAL EVOLUTION · TEAM BATTLE</div></div><div class="round" id="round">ROUND 1</div></div>
@@ -199,7 +241,7 @@ input,select{min-height:44px;border:1px solid #8b6948;background:#100b17;font-si
 <div class="panel"><div class="head"><b>🐾 YOUR MONSTER ROSTER</b><small id="rosterCount">0 monsters</small></div><div class="list" id="roster">Your monsters will appear here.</div></div>
 <div class="panel evolution-panel"><div class="head"><b>🧬 EVOLUTION PATH</b><small>MAX LEVEL: 80</small></div><div class="evo-stages"><div><span>🐾</span><b>1–20</b><small>BASE FORM</small></div><i>›</i><div><span>⚔️</span><b>21–40</b><small>ADVANCED FORM</small></div><i>›</i><div><span>🔥</span><b>41–60</b><small>ELITE FORM</small></div><i>›</i><div><span>👑</span><b>61–80</b><small>FINAL FORM</small></div></div></div>
 <div class="controls"><button id="specialAbilityBtn">⚡ SPECIAL ABILITY · 20 ENERGY</button><button id="pause">⏸ PAUSE</button><button id="nextRoundBtn">↻ NEXT ROUND</button></div>
-<div class="note">MONSTER ARENA v1.2.2 · PORTRAIT LIVE EDITION · Auto rounds, balanced teams and local save are active. Gift buttons are simulations only; TikTok LIVE is not connected. Player profiles are saved in this browser on this device.</div>
+<div class="note">MONSTER ARENA v1.2.4 · PORTRAIT LIVE EDITION · Auto rounds, balanced teams and local save are active. Gift buttons are simulations only; TikTok LIVE is not connected. Player profiles are saved in this browser on this device.</div>
 </div>
 <script>
 const SPECIES=[
