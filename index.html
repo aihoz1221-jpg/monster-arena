@@ -79,7 +79,7 @@ function gift(name){if(!S.activeTeam||!S.activePlayer){log('Enter your username 
  const xp=Math.max(1,Math.round(Math.sqrt(coins)*2));p.xp+=xp;p.coins+=coins;p.level=levelFor(p.xp);
  const damage=Math.max(1,Math.round(Math.sqrt(coins)*1.5));p.power+=damage;side.power+=damage;
  const enemy=S.teams[team==='red'?'blue':'red'];enemy.hp=Math.max(0,enemy.hp-damage);
- if(old<3&&p.level>=3 || old<6&&p.level>=6 || old<9&&p.level>=9){log('🌟 EVOLUTION! '+S.activePlayer+'\\'s '+sp.name+' reached LEVEL '+p.level+'! Appearance and stats upgraded.');animateTeam(team)}
+ if(old<3&&p.level>=3 || old<6&&p.level>=6 || old<9&&p.level>=9){log('🌟 EVOLUTION! '+S.activePlayer+' of '+sp.name+' reached LEVEL '+p.level+'! Appearance and stats upgraded.');animateTeam(team)}
  else if(old<p.level){log('⬆ '+S.activePlayer+' leveled up to '+p.level+'!')}
  log(giftData.icon+' '+S.activePlayer+' sent '+name+' ('+coins.toLocaleString()+' coins) · +'+xp+' XP · '+sp.power+'!');animateTeam(team);if(enemy.hp<=0)finish();render()}
 function animateTeam(team){let el=$(team+'monster');el.classList.remove('evolve');void el.offsetWidth;el.classList.add('evolve')}
