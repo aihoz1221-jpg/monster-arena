@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#100b17"><title>MONSTER ARENA — v0.4</title>
+<meta name="theme-color" content="#100b17"><title>MONSTER ARENA — v0.5</title>
 <style>
 :root{--bg:#100b17;--panel:#1b1424;--line:#493653;--muted:#b7a9c5;--red:#f15b67;--blue:#61a5ff;--gold:#e8c77d}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 12%,#382342 0,#100b17 58%);color:#f8f2ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
@@ -25,14 +25,14 @@ input,select{width:100%;border:1px solid #5b4968;border-radius:9px;background:#1
 @media(max-width:380px){.arena{height:310px}.creature{font-size:68px}.gift{font-size:9px}}
 </style></head>
 <body><div class="app">
-<div class="top"><div><div class="logo">⚔ MONSTER ARENA</div><div class="tag">RANDOM BEASTS · GLOBAL EDITION</div></div><div class="round" id="round">ROUND 1</div></div>
+<div class="top"><div><div class="logo">⚔ MONSTER ARENA</div><div class="tag">INDIVIDUAL EVOLUTION · TEAM BATTLE</div></div><div class="round" id="round">ROUND 1</div></div>
 <div class="score"><div class="team"><b class="red">RED LEGION</b><small id="redscore">0 POWER</small></div><div style="font-weight:900">VS</div><div class="team"><b class="blue">BLUE LEGION</b><small id="bluescore">0 POWER</small></div></div>
 <div class="arena"><div class="moon"></div><div class="floor"></div><div class="titleline" id="status">THE BATTLE IS LIVE · EVERY SUPPORTER HAS A BEAST</div>
 <div class="beast left" id="redmonster"><span class="creature" id="redbeast">👹</span><div class="beastname" id="redname">RED LEGION</div><div class="owner" id="redowner">Awaiting first supporter</div><div class="level" id="redlevel">TEAM HP · 100</div><div class="hp"><span id="redhp"></span></div></div>
 <div class="beast right" id="bluemonster"><span class="creature" id="bluebeast">🐲</span><div class="beastname" id="bluename">BLUE LEGION</div><div class="owner" id="blueowner">Awaiting first supporter</div><div class="level" id="bluelevel">TEAM HP · 100</div><div class="hp"><span id="bluehp"></span></div></div></div>
 <div class="metrics"><div class="metric"><strong class="red" id="redhptext">100</strong><small>RED HP</small></div><div class="metric"><strong id="timer">01:00</strong><small>TIME LEFT</small></div><div class="metric"><strong class="blue" id="bluehptext">100</strong><small>BLUE HP</small></div></div>
-<div class="panel"><div class="head"><b>🧬 SUMMON YOUR MONSTER</b><small>First gift creates your random beast</small></div><input id="playerName" maxlength="20" placeholder="TikTok username / supporter name" autocomplete="off"><div class="teams"><button class="r" id="joinRed" onclick="join('red')">🔴 JOIN RED</button><button class="b" id="joinBlue" onclick="join('blue')">🔵 JOIN BLUE</button></div><div class="muted" id="summonStatus">Choose a team. Your first test gift will summon your personal monster.</div></div>
-<div class="panel"><div class="head"><b>🎁 TIKTOK GIFT TEST PANEL</b><small>Coin values are editable in the code</small></div>
+<div class="panel"><div class="head"><b>🧬 JOIN THE ARENA</b><small>Auto-balanced team assignment</small></div><input id="playerName" maxlength="24" placeholder="TikTok username / supporter name" autocomplete="off"><div class="teams"><button class="r" id="joinArena" onclick="joinArena()">⚔ JOIN ARENA</button></div><div class="muted" id="summonStatus">New players join the smaller legion. Returning players keep their monster and team.</div></div>
+<div class="panel"><div class="head"><b>⚡ SUPPORT & SPECIAL ABILITIES</b><small>Gifts trigger battle effects in this local demo</small></div>
 <div class="gifts">
 <button class="gift" onclick="gift('Rose')"><span>🌹</span>ROSE<small>1 coin</small></button>
 <button class="gift" onclick="gift('Finger Heart')"><span>🫰</span>FINGER HEART<small>5 coins</small></button>
@@ -47,8 +47,8 @@ input,select{width:100%;border:1px solid #5b4968;border-radius:9px;background:#1
 </div><div class="muted" style="margin-top:8px">Demo buttons only. In LIVE, map the incoming gift ID and coin value to the same gift handler.</div></div>
 <div class="grid2"><div class="panel"><div class="head"><b>🏆 TOP MONSTERS</b></div><div class="list" id="ranking">No summoned monsters yet.</div></div><div class="panel"><div class="head"><b>📜 BATTLE FEED</b></div><div class="feed" id="feed">Arena ready. Join a legion and send a test gift.</div></div></div>
 <div class="panel"><div class="head"><b>🐾 YOUR MONSTER ROSTER</b><small id="rosterCount">0 monsters</small></div><div class="list" id="roster">Your summoned beasts will appear here.</div></div>
-<div class="controls"><button onclick="togglePause()" id="pause">⏸ PAUSE</button><button onclick="resetGame()">↻ NEW BATTLE</button></div>
-<div class="note">PROTOTYPE v0.4 · Random species are equally likely. Gift coin values are example catalogue values and may vary by region/account. TikTok LIVE events are NOT connected; gifts are simulated locally. Progress is saved on this device only.</div>
+<div class="controls"><button onclick="specialAbility()">⚡ SPECIAL ABILITY · 20 ENERGY</button><button onclick="togglePause()" id="pause">⏸ PAUSE</button><button onclick="resetGame()">↻ NEXT ROUND</button></div>
+<div class="note">PROTOTYPE v0.5 · Auto rounds, balanced teams and local save are active. Gift buttons are simulations only; TikTok LIVE is not connected. Player profiles are saved in this browser on this device.</div>
 </div>
 <script>
 const SPECIES=[
@@ -66,35 +66,26 @@ const GIFTS={
  'Hand Heart':{coins:100,icon:'🫶'},'Corgi':{coins:299,icon:'🐶'},'Money Gun':{coins:500,icon:'💸'},'Galaxy':{coins:1000,icon:'🌌'},
  'Lion':{coins:29999,icon:'🦁'},'TikTok Universe':{coins:44999,icon:'🌠'}
 };
-const fresh=()=>({round:1,time:60,paused:false,ended:false,activeTeam:null,activePlayer:null,teams:{red:{hp:100,power:0,players:{}},blue:{hp:100,power:0,players:{}}},logs:[]});
-let S=fresh();
-const $=id=>document.getElementById(id);
+const KEY='monsterArena_v05_save';
+const fresh=()=>({round:1,time:60,paused:false,ended:false,phase:'BATTLE',phaseTime:0,activeId:null,teams:{red:{hp:100,power:0,players:{}},blue:{hp:100,power:0,players:{}}},logs:[]});
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.teams&&x.teams.red&&x.teams.blue){x.paused=false;x.ended=false;x.phase='BATTLE';x.phaseTime=0;x.time=60;x.activeId=null;return x}}catch(e){}return fresh()}
+let S=load();const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function randSpecies(){return SPECIES[Math.floor(Math.random()*SPECIES.length)]}
-function log(s){S.logs.unshift(s);S.logs=S.logs.slice(0,14);$('feed').innerHTML=S.logs.map(x=>'<div>• '+esc(x)+'</div>').join('')}
+function allPlayers(){return ['red','blue'].flatMap(t=>Object.entries(S.teams[t].players).map(([id,p])=>({id,p,team:t}))) }
+function log(s){S.logs.unshift(s);S.logs=S.logs.slice(0,18);$('feed').innerHTML=S.logs.map(x=>'<div>• '+esc(x)+'</div>').join('')}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function join(team){let name=$('playerName').value.trim().replace(/^@/,'').slice(0,20);if(!name){$('summonStatus').textContent='Enter a TikTok username first.';return}S.activeTeam=team;S.activePlayer=name;let side=S.teams[team];if(!side.players[name]){side.players[name]={species:randSpecies().name,xp:0,level:1,coins:0,power:0};log('✨ '+name+' joined '+team.toUpperCase()+' LEGION. A random beast awaits its first gift!')}else log(name+' returned to '+team.toUpperCase()+' LEGION.');$('joinRed').classList.toggle('selected',team==='red');$('joinBlue').classList.toggle('selected',team==='blue');render()}
-function levelFor(xp){return Math.min(10,1+Math.floor(Math.sqrt(xp/12)))}
-function gift(name){if(!S.activeTeam||!S.activePlayer){log('Enter your username and join a legion first.');return}if(S.ended)resetGame();const giftData=GIFTS[name];if(!giftData)return;const team=S.activeTeam,side=S.teams[team],p=side.players[S.activePlayer];if(!p.species){p.species=randSpecies().name}const sp=SPECIES.find(x=>x.name===p.species),old=p.level,coins=giftData.coins;
- // XP grows with gift value but is deliberately compressed so one huge gift does not erase the game.
- const xp=Math.max(1,Math.round(Math.sqrt(coins)*2));p.xp+=xp;p.coins+=coins;p.level=levelFor(p.xp);
- const damage=Math.max(1,Math.round(Math.sqrt(coins)*1.5));p.power+=damage;side.power+=damage;
- const enemy=S.teams[team==='red'?'blue':'red'];enemy.hp=Math.max(0,enemy.hp-damage);
- if(old<3&&p.level>=3 || old<6&&p.level>=6 || old<9&&p.level>=9){log('🌟 EVOLUTION! '+S.activePlayer+' of '+sp.name+' reached LEVEL '+p.level+'! Appearance and stats upgraded.');animateTeam(team)}
- else if(old<p.level){log('⬆ '+S.activePlayer+' leveled up to '+p.level+'!')}
- log(giftData.icon+' '+S.activePlayer+' sent '+name+' ('+coins.toLocaleString()+' coins) · +'+xp+' XP · '+sp.power+'!');animateTeam(team);if(enemy.hp<=0)finish();render()}
-function animateTeam(team){let el=$(team+'monster');el.classList.remove('evolve');void el.offsetWidth;el.classList.add('evolve')}
-function render(){for(const team of ['red','blue']){const side=S.teams[team],players=Object.entries(side.players).sort((a,b)=>b[1].power-a[1].power),champ=players[0],p=champ&&champ[1],sp=p&&SPECIES.find(x=>x.name===p.species),stage=p?Math.min(3,Math.floor((p.level-1)/3)):0;
- $(team+'score').textContent=side.power+' POWER';$(team+'hp').style.width=side.hp+'%';$(team+'hptext').textContent=side.hp;
- $(team+'beast').textContent=sp?sp.forms[stage]:(team==='red'?'👹':'🐲');$(team+'name').textContent=sp?sp.name:(team==='red'?'RED LEGION':'BLUE LEGION');
- $(team+'owner').textContent=champ?champ[0]+' · '+sp.type:'Awaiting first supporter';$(team+'level').textContent=p?'LEVEL '+p.level+' · '+p.xp+' XP':'TEAM HP · '+side.hp}
- $('round').textContent='ROUND '+S.round;$('timer').textContent='00:'+String(S.time).padStart(2,'0');$('status').textContent=S.ended?(S.teams.red.hp>S.teams.blue.hp?'RED LEGION WINS!':S.teams.blue.hp>S.teams.red.hp?'BLUE LEGION WINS!':'DRAW!'):'THE BATTLE IS LIVE · EVERY SUPPORTER HAS A BEAST';
- const all=['red','blue'].flatMap(t=>Object.entries(S.teams[t].players).map(([name,p])=>({name,p,team:t}))).sort((a,b)=>b.p.power-a.p.power);
- $('ranking').innerHTML=all.slice(0,6).map((o,i)=>{const sp=SPECIES.find(x=>x.name===o.p.species);return '<div><span>'+(i+1)+'. '+esc(o.name)+' · '+sp.name+'</span><span>Lv '+o.p.level+' · '+o.p.power+'</span></div>'}).join('')||'No summoned monsters yet.';
- $('rosterCount').textContent=all.length+' monsters';$('roster').innerHTML=all.slice(0,12).map(o=>{const sp=SPECIES.find(x=>x.name===o.p.species),stage=Math.min(3,Math.floor((o.p.level-1)/3));return '<div><span>'+sp.forms[stage]+' '+esc(o.name)+' · '+sp.name+' <small>('+o.team.toUpperCase()+')</small></span><span>Lv '+o.p.level+' · '+o.p.coins.toLocaleString()+' coins</span></div>'}).join('')||'Your summoned beasts will appear here.';
- $('summonStatus').textContent=S.activePlayer?'Active: '+S.activePlayer+' · '+S.activeTeam.toUpperCase()+' LEGION':'Choose a team. Your first test gift summons your personal monster.'}
-function tick(){if(S.paused||S.ended)return;S.time--;if(S.time%4===0){const team=Math.random()>.5?'red':'blue',enemy=S.teams[team==='red'?'blue':'red'];enemy.hp=Math.max(0,enemy.hp-(2+Math.floor(S.teams[team].power/15)))}if(S.time<=0||S.teams.red.hp<=0||S.teams.blue.hp<=0)finish();render()}
-function finish(){S.ended=true;log((S.teams.red.hp>S.teams.blue.hp?'RED LEGION':S.teams.blue.hp>S.teams.red.hp?'BLUE LEGION':'BOTH LEGIONS')+' win the battle!');render()}
+function joinArena(){let name=$('playerName').value.trim().replace(/^@/,'').slice(0,24);if(!name){$('summonStatus').textContent='Enter a TikTok username first.';return}const id=name.toLowerCase();let found=allPlayers().find(x=>x.id===id);let team;if(found){team=found.team;log('↩ '+found.p.name+' returned to '+team.toUpperCase()+' LEGION with the same monster.')}else{const r=Object.keys(S.teams.red.players).length,b=Object.keys(S.teams.blue.players).length;team=r<b?'red':b<r?'blue':(Math.random()<.5?'red':'blue');const sp=randSpecies();S.teams[team].players[id]={name,species:sp.name,xp:0,level:1,coins:0,power:0,energy:0,wins:0,battles:0};log('✨ '+name+' joined '+team.toUpperCase()+' LEGION · '+sp.name+' summoned!')}S.activeId=id;if(S.ended)startRound();render();save()}
+function active(){return S.activeId?allPlayers().find(x=>x.id===S.activeId)||null:null}
+function levelFor(xp){return Math.min(20,1+Math.floor(Math.sqrt(xp/12)))}
+function gift(name){const who=active();if(!who){log('Join the arena first, then choose your test gift.');render();return}const g=GIFTS[name];if(!g)return;if(S.ended)startRound();const p=who.p,team=who.team,enemy=S.teams[team==='red'?'blue':'red'];const xp=Math.max(1,Math.round(Math.sqrt(g.coins)*2)),damage=Math.max(2,Math.round(Math.sqrt(g.coins)*1.5));const old=p.level;p.xp+=xp;p.coins+=g.coins;p.level=levelFor(p.xp);p.energy=Math.min(100,p.energy+Math.min(35,5+Math.round(Math.sqrt(g.coins))));p.power+=damage;S.teams[team].power+=damage;const hit=Math.min(18,Math.max(2,Math.round(Math.sqrt(g.coins)*.65)));enemy.hp=Math.max(0,enemy.hp-hit);const effect=g.coins>=1000?'ULTIMATE STRIKE':g.coins>=100?'TEAM BLAST':'ENERGY CHARGE';log(g.icon+' '+p.name+' sent '+name+' · '+effect+' · +'+xp+' XP · '+hit+' damage!');if(old<p.level){log('🌟 '+p.name+' evolved to LEVEL '+p.level+'!')}animateTeam(team);if(enemy.hp<=0)finish(team);render();save()}
+function animateTeam(team){const el=$(team+'monster');el.classList.remove('evolve','hit');void el.offsetWidth;el.classList.add('evolve')}
+function specialAbility(){const who=active();if(!who){log('Join the arena to activate a special ability.');return}if(S.ended)startRound();const p=who.p,team=who.team,enemy=S.teams[team==='red'?'blue':'red'];if(p.energy<20){log(p.name+' needs 20 energy. Send gifts to charge the ability.');return}p.energy-=20;const damage=Math.min(12,5+Math.floor(p.level/2));enemy.hp=Math.max(0,enemy.hp-damage);log('⚡ '+p.name+' unleashed '+SPECIES.find(s=>s.name===p.species).power+' · '+damage+' damage!');animateTeam(team);if(enemy.hp<=0)finish(team);render();save()}
+function render(){for(const team of ['red','blue']){const side=S.teams[team],players=Object.entries(side.players).sort((a,b)=>b[1].power-a[1].power),champ=players[0],p=champ&&champ[1],sp=p&&SPECIES.find(x=>x.name===p.species),stage=p?Math.min(3,Math.floor((p.level-1)/3)):0;$ (team+'score').textContent=side.power+' POWER · '+players.length+' PLAYERS';$(team+'hp').style.width=side.hp+'%';$(team+'hptext').textContent=side.hp;$(team+'beast').textContent=sp?sp.forms[stage]:(team==='red'?'👹':'🐲');$(team+'name').textContent=sp?sp.name:(team==='red'?'RED LEGION':'BLUE LEGION');$(team+'owner').textContent=champ?champ[1].name+' · '+sp.type:'Awaiting first supporter';$(team+'level').textContent=p?'LEVEL '+p.level+' · '+p.xp+' XP':'TEAM HP · '+side.hp}$('round').textContent='ROUND '+S.round;$('timer').textContent=S.phase==='RESULT'?'NEXT '+String(S.phaseTime).padStart(2,'0'):'00:'+String(S.time).padStart(2,'0');$('status').textContent=S.phase==='RESULT'?'ROUND COMPLETE · NEXT BATTLE SOON':'THE BATTLE IS LIVE · SUPPORT YOUR LEGION';const all=allPlayers().sort((a,b)=>b.p.power-a.p.power);$('ranking').innerHTML=all.slice(0,6).map((o,i)=>'<div><span>'+(i+1)+'. '+esc(o.p.name)+' · '+o.p.species+'</span><span>Lv '+o.p.level+' · '+o.p.power+'</span></div>').join('')||'No summoned monsters yet.';$('rosterCount').textContent=all.length+' monsters';$('roster').innerHTML=all.slice(0,16).map(o=>{const sp=SPECIES.find(x=>x.name===o.p.species),stage=Math.min(3,Math.floor((o.p.level-1)/3));return '<div><span>'+sp.forms[stage]+' '+esc(o.p.name)+' · '+sp.name+' <small>('+o.team.toUpperCase()+')</small></span><span>Lv '+o.p.level+' · '+o.p.energy+' energy</span></div>'}).join('')||'Your summoned beasts will appear here.';const who=active();$('summonStatus').textContent=who?'Active: '+who.p.name+' · '+who.team.toUpperCase()+' LEGION · '+who.p.species+' · '+who.p.energy+' ENERGY':'Enter your name and join the arena.'}
+function finish(winner){if(S.phase==='RESULT')return;S.ended=true;S.phase='RESULT';S.phaseTime=8;const win=winner||(S.teams.red.hp>S.teams.blue.hp?'red':S.teams.blue.hp>S.teams.red.hp?'blue':null);if(win){log('🏆 '+win.toUpperCase()+' LEGION wins ROUND '+S.round+'!');Object.values(S.teams[win].players).forEach(p=>{p.xp+=8;p.level=levelFor(p.xp);p.wins++})}else log('⚔ ROUND '+S.round+' ends in a draw.');['red','blue'].forEach(t=>Object.values(S.teams[t].players).forEach(p=>p.battles++));render();save()}
+function startRound(){S.round++;S.time=60;S.ended=false;S.phase='BATTLE';S.phaseTime=0;S.teams.red.hp=100;S.teams.blue.hp=100;S.teams.red.power=0;S.teams.blue.power=0;log('⚔ ROUND '+S.round+' BEGINS · All monsters return to battle!');render();save()}
+function tick(){if(S.paused)return;if(S.phase==='RESULT'){S.phaseTime--;if(S.phaseTime<=0)startRound();else render();return}S.time--;if(S.time%3===0){for(const team of ['red','blue']){const enemy=S.teams[team==='red'?'blue':'red'],players=Object.values(S.teams[team].players);if(players.length){const strength=players.reduce((n,p)=>n+1+Math.floor(p.level/5),0);enemy.hp=Math.max(0,enemy.hp-Math.min(7,1+Math.floor(strength/2)))}}}if(S.teams.red.hp<=0)finish('blue');else if(S.teams.blue.hp<=0)finish('red');else if(S.time<=0)finish();render();save()}
 function togglePause(){S.paused=!S.paused;$('pause').textContent=S.paused?'▶ RESUME':'⏸ PAUSE'}
-function resetGame(){S.round++;S.time=60;S.paused=false;S.ended=false;S.teams={red:{hp:100,power:0,players:{}},blue:{hp:100,power:0,players:{}}};S.activeTeam=null;S.activePlayer=null;$('playerName').value='';$('joinRed').classList.remove('selected');$('joinBlue').classList.remove('selected');$('pause').textContent='⏸ PAUSE';log('A new battle begins! Previous roster cleared for this prototype round.');render()}
+function resetGame(){if(!confirm('Start the next demo round? Saved player monsters and teams will be kept.'))return;startRound()}
 setInterval(tick,1000);render();
 </script></body></html>
