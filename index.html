@@ -68,7 +68,7 @@ const GIFTS={
 };
 const KEY='monsterArena_v05_save';
 const fresh=()=>({round:1,time:60,paused:false,ended:false,phase:'BATTLE',phaseTime:0,activeId:null,teams:{red:{hp:100,power:0,players:{}},blue:{hp:100,power:0,players:{}}},logs:[]});
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.teams&&x.teams.red&&x.teams.blue){x.paused=false;x.ended=false;x.phase='BATTLE';x.phaseTime=0;x.time=60;x.activeId=null;return x}}catch(e){}return fresh()}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.teams&&x.teams.red&&x.teams.blue){x.paused=false;x.ended=false;x.phase='BATTLE';x.phaseTime=0;x.time=60;const ids=[...Object.keys(x.teams.blue.players||{}),...Object.keys(x.teams.red.players||{})];if(!x.activeId||!ids.includes(x.activeId))x.activeId=ids[0]||null;return x}}catch(e){}return fresh()}
 let S=load();const $=id=>document.getElementById(id);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function randSpecies(){return SPECIES[Math.floor(Math.random()*SPECIES.length)]}
