@@ -34,20 +34,20 @@ input,select{width:100%;border:1px solid #5b4968;border-radius:9px;background:#1
 <div class="panel"><div class="head"><b>🧬 JOIN THE ARENA</b><small>Auto-balanced team assignment</small></div><input id="playerName" maxlength="24" placeholder="TikTok username / supporter name" autocomplete="off"><div class="teams"><button class="r" id="joinArena" onclick="joinArena()">⚔ JOIN ARENA</button></div><div class="muted" id="summonStatus">New players join the smaller legion. Returning players keep their monster and team.</div></div>
 <div class="panel"><div class="head"><b>⚡ SUPPORT & SPECIAL ABILITIES</b><small>Gifts trigger battle effects in this local demo</small></div>
 <div class="gifts">
-<button class="gift" onclick="gift('Rose')"><span>🌹</span>ROSE<small>1 coin</small></button>
-<button class="gift" onclick="gift('Finger Heart')"><span>🫰</span>FINGER HEART<small>5 coins</small></button>
-<button class="gift" onclick="gift('Perfume')"><span>🧴</span>PERFUME<small>20 coins</small></button>
-<button class="gift" onclick="gift('Doughnut')"><span>🍩</span>DOUGHNUT<small>30 coins</small></button>
-<button class="gift" onclick="gift('Hand Heart')"><span>🫶</span>HAND HEART<small>100 coins</small></button>
-<button class="gift" onclick="gift('Corgi')"><span>🐶</span>CORGI<small>299 coins</small></button>
-<button class="gift" onclick="gift('Money Gun')"><span>💸</span>MONEY GUN<small>500 coins</small></button>
-<button class="gift" onclick="gift('Galaxy')"><span>🌌</span>GALAXY<small>1,000 coins</small></button>
-<button class="gift" onclick="gift('Lion')"><span>🦁</span>LION<small>29,999 coins</small></button>
-<button class="gift" onclick="gift('TikTok Universe')"><span>🌠</span>TIKTOK UNIVERSE<small>44,999 coins</small></button>
+<button class="gift" data-gift="Rose"><span>🌹</span>ROSE<small>1 coin</small></button>
+<button class="gift" data-gift="Finger Heart"><span>🫰</span>FINGER HEART<small>5 coins</small></button>
+<button class="gift" data-gift="Perfume"><span>🧴</span>PERFUME<small>20 coins</small></button>
+<button class="gift" data-gift="Doughnut"><span>🍩</span>DOUGHNUT<small>30 coins</small></button>
+<button class="gift" data-gift="Hand Heart"><span>🫶</span>HAND HEART<small>100 coins</small></button>
+<button class="gift" data-gift="Corgi"><span>🐶</span>CORGI<small>299 coins</small></button>
+<button class="gift" data-gift="Money Gun"><span>💸</span>MONEY GUN<small>500 coins</small></button>
+<button class="gift" data-gift="Galaxy"><span>🌌</span>GALAXY<small>1,000 coins</small></button>
+<button class="gift" data-gift="Lion"><span>🦁</span>LION<small>29,999 coins</small></button>
+<button class="gift" data-gift="TikTok Universe"><span>🌠</span>TIKTOK UNIVERSE<small>44,999 coins</small></button>
 </div><div class="muted" style="margin-top:8px">Demo buttons only. In LIVE, map the incoming gift ID and coin value to the same gift handler.</div></div>
 <div class="grid2"><div class="panel"><div class="head"><b>🏆 TOP MONSTERS</b></div><div class="list" id="ranking">No summoned monsters yet.</div></div><div class="panel"><div class="head"><b>📜 BATTLE FEED</b></div><div class="feed" id="feed">Arena ready. Join a legion and send a test gift.</div></div></div>
 <div class="panel"><div class="head"><b>🐾 YOUR MONSTER ROSTER</b><small id="rosterCount">0 monsters</small></div><div class="list" id="roster">Your summoned beasts will appear here.</div></div>
-<div class="controls"><button onclick="specialAbility()">⚡ SPECIAL ABILITY · 20 ENERGY</button><button onclick="togglePause()" id="pause">⏸ PAUSE</button><button onclick="resetGame()">↻ NEXT ROUND</button></div>
+<div class="controls"><button id="specialAbilityBtn">⚡ SPECIAL ABILITY · 20 ENERGY</button><button id="pause">⏸ PAUSE</button><button id="nextRoundBtn">↻ NEXT ROUND</button></div>
 <div class="note">PROTOTYPE v0.5 · Auto rounds, balanced teams and local save are active. Gift buttons are simulations only; TikTok LIVE is not connected. Player profiles are saved in this browser on this device.</div>
 </div>
 <script>
@@ -87,5 +87,11 @@ function startRound(){S.round++;S.time=60;S.ended=false;S.phase='BATTLE';S.phase
 function tick(){if(S.paused)return;if(S.phase==='RESULT'){S.phaseTime--;if(S.phaseTime<=0)startRound();else render();return}S.time--;if(S.time%3===0){for(const team of ['red','blue']){const enemy=S.teams[team==='red'?'blue':'red'],players=Object.values(S.teams[team].players);if(players.length){const strength=players.reduce((n,p)=>n+1+Math.floor(p.level/5),0);enemy.hp=Math.max(0,enemy.hp-Math.min(7,1+Math.floor(strength/2)))}}}if(S.teams.red.hp<=0)finish('blue');else if(S.teams.blue.hp<=0)finish('red');else if(S.time<=0)finish();render();save()}
 function togglePause(){S.paused=!S.paused;$('pause').textContent=S.paused?'▶ RESUME':'⏸ PAUSE'}
 function resetGame(){if(!confirm('Start the next demo round? Saved player monsters and teams will be kept.'))return;startRound()}
+
+document.querySelectorAll('[data-gift]').forEach(btn=>btn.addEventListener('click',()=>gift(btn.dataset.gift)));
+document.getElementById('specialAbilityBtn')?.addEventListener('click',specialAbility);
+document.getElementById('pause')?.addEventListener('click',togglePause);
+document.getElementById('nextRoundBtn')?.addEventListener('click',resetGame);
+
 setInterval(tick,1000);render();
 </script></body></html>
