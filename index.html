@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#100d18">
+<title>MONSTER ARENA — Prototype</title>
+<style>
+:root{--bg:#100d18;--panel:#1b1725;--muted:#a9a0b7;--red:#f05a62;--blue:#5c9dff;--gold:#e8c477}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 20%,#30213c 0,#100d18 58%);color:#f7f1ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app{max-width:520px;margin:auto;padding:12px 12px 26px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.logo{font-weight:950;letter-spacing:2px;font-size:19px}.sub{color:var(--muted);font-size:10px;letter-spacing:2px}
+.pill{border:1px solid #554767;border-radius:20px;padding:6px 10px;font-size:11px;color:#d9c9ed}
+.scoreboard{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;background:#191421;border:1px solid #3c304b;border-radius:14px;padding:10px;margin-bottom:10px}
+.team{text-align:center}.team b{display:block;font-size:13px}.team small{color:var(--muted);font-size:10px}.red{color:var(--red)}.blue{color:var(--blue)}.vs{font-weight:900;color:#b8a9c8;font-size:12px}
+.arena{position:relative;overflow:hidden;border:1px solid #564363;border-radius:18px;height:340px;background:linear-gradient(180deg,#21172e 0%,#33203d 55%,#16111f 56%,#0d0b13 100%);box-shadow:0 12px 35px #0008}
+.moon{position:absolute;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#d9b8ff 0,#8e5bb5 35%,#482b61 68%,transparent 72%);top:28px;left:calc(50% - 55px);opacity:.55}
+.ruin{position:absolute;bottom:115px;width:50px;height:110px;background:#17121f;border:5px solid #30253a;clip-path:polygon(15% 0,85% 8%,100% 100%,0 100%);opacity:.8}.r1{left:8px}.r2{right:8px;transform:scaleX(-1)}
+.ground{position:absolute;bottom:0;height:120px;width:100%;background:radial-gradient(ellipse at center,#5a385c 0,#261a30 45%,#100d18 75%)}
+.crack{position:absolute;bottom:65px;left:50%;width:2px;height:65px;background:#b88bd5;transform:rotate(25deg);box-shadow:0 0 12px #d5a5ff}
+.monster{position:absolute;bottom:75px;width:42%;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:end;transition:filter .2s}
+.monster.left{left:2%}.monster.right{right:2%}
+.beast{font-size:104px;line-height:1;filter:drop-shadow(0 8px 10px #0009);animation:float 2.4s ease-in-out infinite}
+.right .beast{transform:scaleX(-1);animation-delay:-1.2s}
+.monster.hit .beast{animation:hit .28s ease}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes hit{0%,100%{translate:0 0}35%{translate:-12px 0;filter:brightness(2) drop-shadow(0 0 18px white)}}
+.nameplate{font-weight:800;font-size:12px;text-shadow:0 2px 4px #000}.level{font-size:10px;color:#e5d7f5}
+.hp{height:8px;width:85%;background:#100d18;border:1px solid #796987;border-radius:10px;margin-top:5px;overflow:hidden}.hp span{display:block;height:100%;width:100%;transition:width .3s}
+.left .hp span{background:linear-gradient(90deg,#9d283c,var(--red))}.right .hp span{background:linear-gradient(90deg,#2863bd,var(--blue))}
+.fx{position:absolute;top:44%;font-size:36px;opacity:0;pointer-events:none}.fx.show{animation:burst .7s ease forwards}@keyframes burst{0%{opacity:0;transform:scale(.3)}35%{opacity:1;transform:scale(1.3)}100%{opacity:0;transform:scale(1.8) translateY(-20px)}}
+.fx.l{left:28%}.fx.r{right:28%}
+.status{position:absolute;top:12px;left:0;right:0;text-align:center;font-size:11px;color:#e8d9f6;text-shadow:0 2px 5px #000}
+.battlebar{display:flex;justify-content:space-between;gap:8px;margin:10px 0}.meter{flex:1;background:#1a1522;border:1px solid #3d3049;border-radius:10px;padding:8px;text-align:center}.meter strong{display:block;font-size:17px}.meter small{color:var(--muted);font-size:10px}
+.panel{background:#1b1725;border:1px solid #3c304b;border-radius:14px;padding:11px;margin-top:10px}
+.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.panelhead b{font-size:13px}.panelhead small{color:var(--muted);font-size:10px}
+.gifts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.gift{border:1px solid #51425f;border-radius:11px;background:#282033;color:#fff;padding:9px 3px;min-height:75px;font-size:11px;font-weight:750}.gift span{display:block;font-size:23px;margin-bottom:3px}.gift small{display:block;color:#c3b5d2;font-size:9px;font-weight:500}.gift:active{transform:scale(.96);background:#473454}
+.join{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.join button{border:0;border-radius:10px;padding:10px;color:white;font-weight:800}.join .jr{background:#8c2c3d}.join .jb{background:#24589c}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:9px}.ranking{font-size:11px;color:#e9e0f2}.ranking div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #352b40}.ranking span:last-child{color:var(--gold)}
+.controls{display:flex;gap:8px;margin-top:10px}.controls button{flex:1;border:1px solid #5b4b69;border-radius:10px;background:#282033;color:#eee;padding:10px;font-weight:700}
+.feed{height:75px;overflow:auto;color:#c9bdd5;font-size:10px;line-height:1.55}.feed b{color:#fff}
+.note{font-size:10px;color:#958ba2;text-align:center;margin:12px 4px 0;line-height:1.5}
+@media(max-width:380px){.arena{height:310px}.beast{font-size:88px}.gift{font-size:10px}.logo{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top"><div><div class="logo">⚔ MONSTER ARENA</div><div class="sub">RISE OF THE BEASTS · MOBILE PROTOTYPE</div></div><div class="pill" id="round">1. KÖR</div></div>
+ <div class="scoreboard">
+  <div class="team"><b class="red">VÖRÖS LÉGIÓ</b><small id="redscore">0 erőpont</small></div><div class="vs">VS</div>
+  <div class="team"><b class="blue">KÉK LÉGIÓ</b><small id="bluescore">0 erőpont</small></div>
+ </div>
+ <div class="arena">
+  <div class="moon"></div><div class="ruin r1"></div><div class="ruin r2"></div><div class="ground"></div><div class="crack"></div>
+  <div class="status" id="status">A csata hamarosan elkezdődik…</div>
+  <div class="monster left" id="redmonster"><div class="beast" id="redbeast">👹</div><div class="nameplate" id="redname">INFERNO</div><div class="level" id="redlevel">1. szint · 100 HP</div><div class="hp"><span id="redhp"></span></div></div>
+  <div class="monster right" id="bluemonster"><div class="beast" id="bluebeast">🐲</div><div class="nameplate" id="bluename">FROST</div><div class="level" id="bluelevel">1. szint · 100 HP</div><div class="hp"><span id="bluehp"></span></div></div>
+  <div class="fx l" id="fxl">🔥</div><div class="fx r" id="fxr">❄️</div>
+ </div>
+ <div class="battlebar">
+  <div class="meter"><strong class="red" id="redhptext">100</strong><small>VÖRÖS HP</small></div>
+  <div class="meter"><strong id="timer">00:45</strong><small>HÁTRALÉVŐ IDŐ</small></div>
+  <div class="meter"><strong class="blue" id="bluehptext">100</strong><small>KÉK HP</small></div>
+ </div>
+ <div class="panel">
+  <div class="panelhead"><b>🎁 AJÁNDÉKOK SZIMULÁLÁSA</b><small>Válassz oldalt, majd ajándékot</small></div>
+  <div class="join"><button class="jr" onclick="choose('red')">🔴 VÖRÖS CSAPAT</button><button class="jb" onclick="choose('blue')">🔵 KÉK CSAPAT</button></div>
+  <div class="gifts" style="margin-top:8px">
+   <button class="gift" onclick="gift('rose')"><span>🌹</span>Rózsa<small>+10 XP</small></button>
+   <button class="gift" onclick="gift('fire')"><span>🔥</span>Tűzvarázs<small>+20 XP · sebzés</small></button>
+   <button class="gift" onclick="gift('evo')"><span>💎</span>Evolúció<small>+50 XP · szintlépés</small></button>
+   <button class="gift" onclick="gift('legend')"><span>👑</span>Legendás<small>+100 XP · ulti</small></button>
+  </div>
+ </div>
+ <div class="lower">
+  <div class="panel"><div class="panelhead"><b>🏆 TÁMOGATÓK</b></div><div class="ranking" id="ranking"><div><span>Még nincs játékos</span><span>—</span></div></div></div>
+  <div class="panel"><div class="panelhead"><b>📜 ESEMÉNYEK</b></div><div class="feed" id="feed">Aréna betöltve. Válassz csapatot, majd küldj tesztajándékot.</div></div>
+ </div>
+ <div class="controls"><button onclick="togglePause()" id="pause">⏸ Szünet</button><button onclick="resetGame()">↻ Új csata</button></div>
+ <div class="note">TESZTVERZIÓ · Az ajándékgombok csak helyben szimulálnak eseményeket. TikTok LIVE-kapcsolat még nincs bekötve.</div>
+</div>
+<script>
+const state={team:'red',round:1,red:{hp:100,max:100,xp:0,level:1,score:0,players:{}},blue:{hp:100,max:100,xp:0,level:1,score:0,players:{}},seconds:45,paused:false,ended:false,logs:[]};
+const names={red:'INFERNO',blue:'FROST'};
+const gifts={rose:{xp:10,damage:0,label:'Rózsa',icon:'🌹'},fire:{xp:20,damage:9,label:'Tűzvarázs',icon:'🔥'},evo:{xp:50,damage:18,label:'Evolúció',icon:'💎'},legend:{xp:100,damage:35,label:'Legendás támadás',icon:'👑'}};
+function choose(t){state.team=t;log('Kiválasztottad a '+(t==='red'?'VÖRÖS':'KÉK')+' csapatot.');}
+function gift(type){
+ if(state.ended) resetGame();
+ const t=state.team,team=state[t],g=gifts[type],user='Játékos'+(Object.keys(team.players).length+1);
+ if(!team.players[user])team.players[user]={xp:0,level:1,score:0};
+ let p=team.players[user];p.xp+=g.xp;p.score+=g.xp;team.score+=g.xp;team.xp+=g.xp;
+ const old=p.level;p.level=Math.min(10,1+Math.floor(p.xp/50));
+ if(p.level>old)log('✨ '+user+' szörnye fejlődött: '+p.level+'. szint!');
+ if(g.damage){const enemy=state[t==='red'?'blue':'red'];enemy.hp=Math.max(0,enemy.hp-g.damage);flash(t,g.icon);log(g.icon+' '+user+' aktiválta: '+g.label+' ('+g.damage+' sebzés)!');}
+ else log(g.icon+' '+user+' '+g.label+' ajándékot küldött.');
+ team.hp=Math.min(team.max,team.hp+(type==='rose'?2:0));
+ render();
+}
+function flash(t,icon){const el=document.getElementById(t==='red'?'fxl':'fxr');el.textContent=icon;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');const m=document.getElementById(t==='red'?'bluemonster':'redmonster');m.classList.remove('hit');void m.offsetWidth;m.classList.add('hit');}
+function log(s){state.logs.unshift(s);state.logs=state.logs.slice(0,12);document.getElementById('feed').innerHTML=state.logs.map(x=>'<div>• '+x+'</div>').join('');}
+function render(){
+ for(const t of ['red','blue']){let x=state[t];document.getElementById(t+'hp').style.width=(x.hp/x.max*100)+'%';document.getElementById(t+'hptext').textContent=Math.ceil(x.hp);document.getElementById(t+'score').textContent=x.score+' erőpont';document.getElementById(t+'level').textContent=(Object.keys(x.players).length?Math.max(...Object.values(x.players).map(p=>p.level)):1)+'. szint · '+Math.ceil(x.hp)+' HP';}
+ document.getElementById('redname').textContent=names.red;document.getElementById('bluename').textContent=names.blue;
+ document.getElementById('round').textContent=state.round+'. KÖR';
+ document.getElementById('timer').textContent='00:'+String(state.seconds).padStart(2,'0');
+ document.getElementById('status').textContent=state.ended?(state.red.hp>state.blue.hp?'A VÖRÖS LÉGIÓ GYŐZÖTT!':state.blue.hp>state.red.hp?'A KÉK LÉGIÓ GYŐZÖTT!':'DÖNTETLEN!'):'A csata zajlik · Ajándékozz és erősíts!';
+ document.getElementById('ranking').innerHTML=['red','blue'].flatMap(t=>Object.entries(state[t].players).map(([n,p])=>({n,p,t}))).sort((a,b)=>b.p.score-a.p.score).slice(0,5).map((o,i)=>'<div><span>'+(i+1)+'. '+o.n+' <small class="'+o.t+'">('+ (o.t==='red'?'Vörös':'Kék')+')</small></span><span>'+o.p.score+' XP</span></div>').join('')||'<div><span>Még nincs játékos</span><span>—</span></div>';
+}
+function endRound(){state.ended=true;render();log('🏁 A '+(state.red.hp>state.blue.hp?'VÖRÖS':state.blue.hp>state.red.hp?'KÉK':'DÖNTETLEN')+' oldal nyerte a csatát!');}
+function tick(){if(state.paused||state.ended)return;state.seconds--;if(state.seconds%3===0){const t=Math.random()>.5?'red':'blue',enemy=state[t==='red'?'blue':'red'];enemy.hp=Math.max(0,enemy.hp-(4+state[t].level));flash(t,t==='red'?'🔥':'❄️');}if(state.red.hp<=0||state.blue.hp<=0||state.seconds<=0)endRound();render();}
+function togglePause(){state.paused=!state.paused;document.getElementById('pause').textContent=state.paused?'▶ Folytatás':'⏸ Szünet';}
+function resetGame(){state.round++;for(const t of ['red','blue']){state[t].hp=100;state[t].max=100;state[t].xp=0;state[t].score=0;state[t].players={};}state.seconds=45;state.ended=false;state.paused=false;document.getElementById('pause').textContent='⏸ Szünet';log('⚔ Új csata kezdődik!');render();}
+setInterval(tick,1000);render();
+</script>
+</body></html>
